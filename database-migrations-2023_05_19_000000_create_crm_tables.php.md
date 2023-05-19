@@ -1,24 +1,91 @@
 `database/migrations/2023_05_19_000000_create_crm_tables.php`
 
-The "Customers" table represents customers and contains fields like id, name, email, phone, address, city, state, country, and postal_code. These fields store information about the customer and their contact details.
+# CRM Tables Migration
 
-The "Contacts" table represents the contacts within customer organizations. It includes fields like id, first_name, last_name, email, phone, and customer_id. The customer_id field is a foreign key referencing the id in the "Customers" table, allowing contacts to be associated with a specific customer.
+This migration file creates the necessary database tables for the CRM module of your Laravel application.
 
-The "Organizations" table represents the organizations to which customers and contacts belong. It includes fields like id, name, industry, address, city, state, country, and postal_code. These fields store information about the organization to which a customer or contact belongs.
+## Customers Table
 
-The "Opportunities" table represents sales opportunities associated with customers. It includes fields like id, name, amount, and stage. The customer_id field is a foreign key referencing the id in the "Customers" table, allowing opportunities to be associated with a specific customer.
+- `id` (Primary Key): Unique identifier for the customer.
+- `name`: Name of the customer.
+- `email`: Email address of the customer.
+- `phone`: Phone number of the customer.
+- `address`: Address of the customer.
+- `city`: City of the customer.
+- `state`: State of the customer.
+- `country`: Country of the customer.
+- `postal_code`: Postal code of the customer.
 
-The "Activities" table represents activities or tasks in the CRM. It includes fields like id, subject, due_date, and completed. The customer_id field is a foreign key referencing the id in the "Customers" table, allowing activities to be associated with a specific customer.
+## Contacts Table
 
-The "Notes" table represents notes related to activities or customers. It includes fields like id, title, content, as well as the foreign keys activity_id and customer_id. These foreign keys reference the respective tables, enabling the association of notes with activities or customers.
+- `id` (Primary Key): Unique identifier for the contact.
+- `first_name`: First name of the contact.
+- `last_name`: Last name of the contact.
+- `email`: Email address of the contact.
+- `phone`: Phone number of the contact.
+- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
 
-The "Users" table represents CRM system users. It includes fields like id, name, email, password, and remember_token. This table is used for user authentication and management.
+## Organizations Table
 
-The "Roles" table represents the various roles that can be assigned to users. It includes fields like id and name. This table is used to define user roles.
+- `id` (Primary Key): Unique identifier for the organization.
+- `name`: Name of the organization.
+- `industry`: Industry of the organization.
+- `address`: Address of the organization.
+- `city`: City of the organization.
+- `state`: State of the organization.
+- `country`: Country of the organization.
+- `postal_code`: Postal code of the organization.
 
-The "Role_User" pivot table allows the mapping of users to roles. It includes the foreign keys user_id and role_id, which reference the respective tables. This enables the assignment of users to different roles.
+## Opportunities Table
 
-This ER model represents the database structure of the CRM system, illustrating the relationships between different tables and entities. It serves as the foundation for database design and the creation of corresponding migrations in Laravel.
+- `id` (Primary Key): Unique identifier for the opportunity.
+- `name`: Name of the opportunity.
+- `amount`: Amount of the opportunity.
+- `stage`: Stage of the opportunity.
+- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
+
+## Activities Table
+
+- `id` (Primary Key): Unique identifier for the activity.
+- `subject`: Subject of the activity.
+- `due_date`: Due date of the activity.
+- `completed`: Indicates whether the activity is completed or not.
+- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
+
+## Notes Table
+
+- `id` (Primary Key): Unique identifier for the note.
+- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
+- `activity_id` (Foreign Key): References the `id` column of the `activities` table.
+- `title`: Title of the note.
+- `content`: Content of the note.
+- `highlighted_text`: Highlighted text within the note (optional).
+- `color`: Color selection for the note (optional).
+- `comments`: Comments related to the note (optional).
+
+## Users Table
+
+- `id` (Primary Key): Unique identifier for the user.
+- `name`: Name of the user.
+- `email`: Email address of the user.
+- `password`: Password of the user.
+- `remember_token`: Remember token for the user.
+
+## Roles Table
+
+- `id` (Primary Key): Unique identifier for the role.
+- `name`: Name of the role.
+
+## Role_User Pivot Table
+
+- `id` (Primary Key): Unique identifier for the pivot table.
+- `user_id` (Foreign Key): References the `id` column of the `users` table.
+- `role_id` (Foreign Key): References the `id` column of the `roles` table.
+
+**Note:** The pivot table `role_user` establishes a many-to-many relationship between users and roles.
+
+Please ensure to run the migration to create these CRM tables in your database before using the CRM module of your Laravel application.
+
 
 
 
