@@ -1,4 +1,4 @@
-Welcome to the collectively wiki!
+`database/migrations/2023_05_19_000000_create_crm_tables.php`
 
 The "Customers" table represents customers and contains fields like id, name, email, phone, address, city, state, country, and postal_code. These fields store information about the customer and their contact details.
 
