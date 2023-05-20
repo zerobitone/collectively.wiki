@@ -1,94 +1,139 @@
 `database/migrations/2023_05_19_000000_create_crm_tables.php`
 
 # CRM Tables Migration
+# Create CRM Tables
 
-This migration file creates the necessary database tables for the CRM module of your Laravel application.
+This migration file creates the necessary database tables for a CRM (Customer Relationship Management) system using Laravel.
 
-## Customers Table
+## Migration Details
 
-- `id` (Primary Key): Unique identifier for the customer.
-- `name`: Name of the customer.
-- `email`: Email address of the customer.
-- `phone`: Phone number of the customer.
-- `address`: Address of the customer.
-- `city`: City of the customer.
-- `state`: State of the customer.
-- `country`: Country of the customer.
-- `postal_code`: Postal code of the customer.
+### Customers Table
 
-## Contacts Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `firstname`: String
+  - `lastname`: String
+  - `email`: String (Unique)
+  - `phone`: String
+  - `address`: String
+  - `city`: String
+  - `state`: String
+  - `country`: String
+  - `postal_code`: String
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the contact.
-- `first_name`: First name of the contact.
-- `last_name`: Last name of the contact.
-- `email`: Email address of the contact.
-- `phone`: Phone number of the contact.
-- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
+### Contacts Table
 
-## Organizations Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `first_name`: String
+  - `last_name`: String
+  - `email`: String
+  - `phone`: String
+  - `customer_id`: Integer (Foreign key referencing `customers.id`)
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the organization.
-- `name`: Name of the organization.
-- `industry`: Industry of the organization.
-- `address`: Address of the organization.
-- `city`: City of the organization.
-- `state`: State of the organization.
-- `country`: Country of the organization.
-- `postal_code`: Postal code of the organization.
+### Organizations Table
 
-## Opportunities Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `name`: String
+  - `industry`: String
+  - `address`: String
+  - `city`: String
+  - `state`: String
+  - `country`: String
+  - `postal_code`: String
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the opportunity.
-- `name`: Name of the opportunity.
-- `amount`: Amount of the opportunity.
-- `stage`: Stage of the opportunity.
-- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
+### Opportunities Table
 
-## Activities Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `name`: String
+  - `amount`: Decimal (8, 2)
+  - `stage`: String
+  - `customer_id`: Integer (Foreign key referencing `customers.id`)
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the activity.
-- `subject`: Subject of the activity.
-- `due_date`: Due date of the activity.
-- `completed`: Indicates whether the activity is completed or not.
-- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
+### Activities Table
 
-## Notes Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `subject`: String
+  - `due_date`: Date
+  - `completed`: Boolean (Default: false)
+  - `customer_id`: Integer (Foreign key referencing `customers.id`)
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the note.
-- `customer_id` (Foreign Key): References the `id` column of the `customers` table.
-- `activity_id` (Foreign Key): References the `id` column of the `activities` table.
-- `title`: Title of the note.
-- `content`: Content of the note.
-- `highlighted_text`: Highlighted text within the note (optional).
-- `color`: Color selection for the note (optional).
-- `comments`: Comments related to the note (optional).
+### Authors Table
 
-## Users Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `name`: String
+  - `email`: String (Unique)
+  - `rating`: Decimal (4, 2) (Default: 0)
+  - `level`: String (Default: 'Beginner')
+  - `experience`: Integer (Default: 0)
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the user.
-- `name`: Name of the user.
-- `email`: Email address of the user.
-- `password`: Password of the user.
-- `remember_token`: Remember token for the user.
+### AuthorRatings Table
 
-## Roles Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `author_id`: Integer (Foreign key referencing `authors.id`)
+  - `customer_id`: Integer (Foreign key referencing `customers.id`)
+  - `rating`: Integer
+  - `comment`: Text (Nullable)
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the role.
-- `name`: Name of the role.
+### Notes Table
 
-## Role_User Pivot Table
+- Columns:
+  - `id`: Integer (Primary key)
+  - `content`: Text
+  - `author_id`: Integer (Foreign key referencing `authors.id`)
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-- `id` (Primary Key): Unique identifier for the pivot table.
-- `user_id` (Foreign Key): References the `id` column of the `users` table.
-- `role_id` (Foreign Key): References the `id` column of the `roles` table.
+### Users Table
 
-**Note:** The pivot table `role_user` establishes a many-to-many relationship between users and roles.
+- Columns:
+  - `id`: Integer (Primary key)
+  - `name`: String
+  - `email`: String (Unique)
+  - `password`: String
+  - `remember_token`: String
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
-Please ensure to run the migration to create these CRM tables in your database before using the CRM module of your Laravel application.
+### Roles Table
 
+- Columns:
+  - `id`: Integer (Primary key)
+  - `name`: String
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
+### Role_User Pivot Table
 
+- Columns:
+  - `id`: Integer (Primary key)
+  - `user_id`: Integer (Foreign key referencing `users.id`)
+  - `role_id`: Integer (Foreign key referencing `roles.id`)
+  - `created_at`: Timestamp
+  - `updated_at`: Timestamp
 
+## Migration Rollback
 
+To rollback this migration and delete the created tables, run the following command:
 
-
+```shell
+php artisan migrate:rollback
